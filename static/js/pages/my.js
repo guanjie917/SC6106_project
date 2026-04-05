@@ -130,5 +130,9 @@ function registerEvents() {
 document.addEventListener("DOMContentLoaded", () => {
   bindListActions();
   registerEvents();
-  loadOwnedNFTs();
+  "Wallet imfo update"
+  if(Window.DAPP_WALLET.walletState.account){
+    loadOwnedNFTs();
+  }
+  
 });
