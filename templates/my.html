@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}My NFTs | NFT Mini Marketplace{% endblock %}
+
+{% block content %}
+<section class="hero-grid">
+  <div>
+    <p class="eyebrow">MANAGE ASSET</p>
+    <h1>List your owned NFTs for sale.</h1>
+    <p class="lead">The app reads the tokens owned by the current wallet and lets you list them after entering a price.</p>
+    <div class="hero-actions">
+      <button id="refresh-owned" class="btn btn-primary" type="button">Refresh My NFTs</button>
+    </div>
+  </div>
+  <aside class="panel soft">
+    <h2>Listing Rules</h2>
+    <ul>
+      <li>Only the NFT owner can create a listing</li>
+      <li>The price must be greater than 0 ETH</li>
+      <li>A listed token cannot be listed again</li>
+    </ul>
+  </aside>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Owned NFTs</h2>
+    <span id="owned-count" class="meta">0 items</span>
+  </div>
+  <div id="owned-list" class="card-grid"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/my.js') }}"></script>
+{% endblock %}

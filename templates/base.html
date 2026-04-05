@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}NFT Mini Marketplace{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="bg-orb bg-orb-left" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-right" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="{{ url_for('market') }}">NFT Mini Marketplace</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ url_for('market') }}" class="nav-link">Market</a>
+        <a href="{{ url_for('mint') }}" class="nav-link">Mint</a>
+        <a href="{{ url_for('my_nfts') }}" class="nav-link">My NFTs</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="wallet-bar">
+    <div class="container wallet-grid">
+      <div class="wallet-status-panel">
+        <p><strong>Wallet:</strong><span id="wallet-account">Not connected</span></p>
+        <p><strong>Network:</strong><span id="wallet-chain">Unknown network</span></p>
+        <p id="wallet-status" class="status-pill warn">Click Connect Wallet to sign in with MetaMask</p>
+      </div>
+      <div class="wallet-actions">
+        <button id="wallet-login" class="btn btn-primary" type="button">Connect Wallet</button>
+        <button id="wallet-logout" class="btn btn-secondary" type="button" hidden>Disconnect</button>
+      </div>
+      <div class="contract-panel">
+        <label for="contract-address">Contract Address</label>
+        <div class="contract-input-row">
+          <input id="contract-address" type="text" placeholder="0x..." />
+          <button id="contract-save" class="btn btn-secondary" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container page-main">
+    <div id="global-message" class="global-message" hidden></div>
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.4/dist/web3.min.js"></script>
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/contract.js') }}"></script>
+  <script>
+    (function initBaseUi() {
+      const messageNode = document.getElementById('global-message');
+
+      window.DAPP_UI = {
+        setMessage(type, text) {
+          if (!messageNode) return;
+          if (!text) {
+            messageNode.hidden = true;
+            messageNode.textContent = '';
+            messageNode.className = 'global-message';
+            return;
+          }
+          messageNode.hidden = false;
+          messageNode.textContent = text;
+          messageNode.className = `global-message ${type || 'info'}`;
+        }
+      };
+
+      const saveBtn = document.getElementById('contract-save');
+      const addressInput = document.getElementById('contract-address');
+      if (addressInput) {
+        addressInput.value = window.DAPP_CONFIG_HELPERS.getStoredContractAddress();
+      }
+
+      if (saveBtn && addressInput) {
+        saveBtn.addEventListener('click', () => {
+          const address = addressInput.value.trim();
+          if (!window.DAPP_CONFIG_HELPERS.isValidAddress(address)) {
+            window.DAPP_UI.setMessage('error', 'Invalid contract address. Enter a 42-character address starting with 0x.');
+            return;
+          }
+          window.DAPP_CONFIG_HELPERS.setStoredContractAddress(address);
+          window.DAPP_UI.setMessage('success', 'Contract address saved.');
+          window.dispatchEvent(new CustomEvent('contract:updated'));
+        });
+      }
+
+      const loginBtn = document.getElementById('wallet-login');
+      const logoutBtn = document.getElementById('wallet-logout');
+
+      if (loginBtn) {
+        loginBtn.addEventListener('click', async () => {
+          try {
+            await window.DAPP_WALLET.loginWallet();
+            window.DAPP_UI.setMessage('success', 'Wallet connected successfully.');
+          } catch (err) {
+            window.DAPP_UI.setMessage('error', err.message || 'Failed to connect wallet.');
+          }
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          await window.DAPP_WALLET.logoutWallet();
+          window.DAPP_UI.setMessage('info', 'Wallet disconnected.');
+        });
+      }
+
+      window.DAPP_WALLET.registerWalletEvents();
+      window.DAPP_WALLET.syncWalletState();
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

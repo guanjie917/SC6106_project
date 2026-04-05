@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nft-mini-marketplace
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit

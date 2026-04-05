@@ -1,0 +1,32 @@
+:root {
+  --color-bg-base: #ece9e0;
+  --color-bg-raised: #f5f3ec;
+  --color-bg-inverted: #141413;
+  --color-accent-orange: #d97757;
+  --color-text-primary: #141413;
+  --color-text-secondary: #6b6860;
+  --color-border-subtle: #d8d5cc;
+  --color-error: #c0453a;
+  --color-success: #3f6d58;
+
+  --font-display: "Lora", "Times New Roman", serif;
+  --font-heading: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Lora", Georgia, serif;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+}

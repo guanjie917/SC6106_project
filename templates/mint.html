@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Mint | NFT Mini Marketplace{% endblock %}
+
+{% block content %}
+<section class="hero-grid">
+  <div>
+    <p class="eyebrow">MINT NEW NFT</p>
+    <h1>Create your NFT in one transaction.</h1>
+    <p class="lead">Enter an image URL or IPFS URI and submit to call the contract's `mintNFT` method directly.</p>
+  </div>
+  <aside class="panel soft">
+    <h2>Tips</h2>
+    <ul>
+      <li>Prefer a publicly accessible image URL</li>
+      <li>Record the token ID after the transaction is confirmed</li>
+      <li>Go to My NFTs afterward to create a listing</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="panel">
+  <h2>Mint Form</h2>
+  <form id="mint-form" class="form-grid">
+    <label for="token-uri">Token URI</label>
+    <input id="token-uri" type="text" placeholder="https://... or ipfs://..." required />
+
+    <button id="mint-submit" class="btn btn-primary" type="submit">Mint NFT</button>
+  </form>
+  <p id="mint-result" class="meta"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/mint.js') }}"></script>
+{% endblock %}

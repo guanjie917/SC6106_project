@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Market | NFT Mini Marketplace{% endblock %}
+
+{% block content %}
+<section class="hero-grid">
+  <div>
+    <p class="eyebrow">SC6106 NFT MINI-MARKETPLACE</p>
+    <h1>Discover and buy classroom NFTs with transparent on-chain trades.</h1>
+    <p class="lead">Connect MetaMask and save the contract address to refresh the market and buy listed NFTs.</p>
+    <div class="hero-actions">
+      <button id="refresh-market" class="btn btn-primary" type="button">Refresh Market</button>
+      <a class="btn btn-secondary" href="{{ url_for('mint') }}">Go Mint</a>
+    </div>
+  </div>
+  <aside class="panel soft">
+    <h2>Demo Flow</h2>
+    <ol>
+      <li>Connect your wallet and switch to Sepolia</li>
+      <li>Save the deployed contract address</li>
+      <li>Click Refresh to view active listings</li>
+      <li>Click Buy to start the purchase transaction</li>
+    </ol>
+  </aside>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Active Listings</h2>
+    <span id="listing-count" class="meta">0 items</span>
+  </div>
+  <div id="market-list" class="card-grid"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/index.js') }}"></script>
+{% endblock %}
